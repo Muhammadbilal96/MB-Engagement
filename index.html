@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Humari Kahani 💍</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --deep:    #0A1628;
+    --wine:    #1B3A6B;
+    --rose:    #2E6DB4;
+    --blush:   #D5E4F5;
+    --gold:    #C9A84C;
+    --cream:   #F4F7FC;
+    --mist:    #E6EDF7;
+    --text:    #0F1E33;
+    --soft:    #4A6080;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ══════════════════════════════
+     FLOATING PETALS ANIMATION
+  ══════════════════════════════ */
+  .petals-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    top: -20px;
+    font-size: 1rem;
+    opacity: 0;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0%   { opacity: 0; transform: translateY(-20px) rotate(0deg); }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.4; }
+    100% { opacity: 0; transform: translateY(100vh) rotate(360deg); }
+  }
+
+  /* ══════════════════════════════
+     HERO
+  ══════════════════════════════ */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(27,58,107,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(46,109,180,0.10) 0%, transparent 60%),
+      var(--cream);
+    z-index: 1;
+  }
+
+  .hero-ornament {
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+    animation: heartbeat 1.8s ease-in-out infinite;
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.18); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.10); }
+  }
+
+  .hero-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.4rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(3rem, 9vw, 6.5rem);
+    line-height: 1.05;
+    color: var(--deep);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero h1 .italic {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .hero-tagline {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--soft);
+    max-width: 380px;
+    line-height: 1.75;
+    margin: 1rem auto 2.5rem;
+  }
+
+  .hero-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .hero-divider::before, .hero-divider::after {
+    content: '';
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold));
+  }
+  .hero-divider::after { background: linear-gradient(to left, transparent, var(--gold)); }
+  .hero-divider span { font-size: 0.8rem; color: var(--gold); }
+
+  .scroll-down {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--soft);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: bob 2s ease-in-out infinite;
+    text-decoration: none;
+  }
+  .scroll-down .arrow { font-size: 1.2rem; }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* ══════════════════════════════
+     SECTION WRAPPER
+  ══════════════════════════════ */
+  .section-wrap {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ══════════════════════════════
+     CHAPTER CARDS
+  ══════════════════════════════ */
+  .chapters {
+    padding: 5rem 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .chapters-header {
+    text-align: center;
+    margin-bottom: 5rem;
+  }
+
+  .chapters-header .eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .chapters-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 400;
+    color: var(--deep);
+  }
+
+  .chapters-header h2 em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  /* Vertical spine */
+  .timeline-spine {
+    position: relative;
+  }
+
+  .timeline-spine::before {
+    content: none;
+  }
+
+  .chapter-row {
+    display: grid;
+    grid-template-columns: 1fr 80px 1fr;
+    align-items: center;
+    margin-bottom: 6rem;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .chapter-row.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Layout: odd = photo left, text right; even = text left, photo right */
+  .chapter-row:nth-child(odd)  .col-left  { /* photo */ }
+  .chapter-row:nth-child(even) .col-left  { /* text  */ }
+
+  .col-left, .col-right { padding: 0 1.5rem; }
+
+  .col-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 2;
+  }
+
+  .node-circle {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 1.5px solid var(--rose);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 0 0 6px var(--cream), 0 0 0 7px rgba(200,75,110,0.2);
+    transition: transform 0.3s;
+  }
+
+  .chapter-row.revealed .node-circle {
+    animation: popIn 0.5s ease 0.4s both;
+  }
+  @keyframes popIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  .node-step {
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rose);
+    opacity: 0.7;
+  }
+
+  /* Photo box */
+  .photo-box {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .chapter-row:nth-child(odd)  .photo-box { float: right; }
+  .chapter-row:nth-child(even) .photo-box { float: left; }
+
+  .photo-box::after {
+    content: '';
+    position: absolute;
+    top: 10px; left: 10px;
+    right: -10px; bottom: -10px;
+    border: 1px solid var(--blush);
+    border-radius: 8px;
+    z-index: -1;
+    transition: transform 0.3s;
+  }
+
+  .photo-box:hover::after { transform: translate(3px, 3px); }
+
+  .photo-inner {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: var(--mist);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid #e8dde0;
+    position: relative;
+    transition: box-shadow 0.3s;
+  }
+
+  .photo-box:hover .photo-inner { box-shadow: 0 12px 40px rgba(27,58,107,0.12); }
+
+  .photo-inner img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: none;
+    border-radius: 6px;
+  }
+
+  .photo-inner.loaded img { display: block; }
+  .photo-inner.loaded .upload-prompt { display: none; }
+
+  .upload-prompt {
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .upload-prompt .icon { font-size: 2rem; opacity: 0.35; }
+  .upload-prompt .label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--soft);
+    opacity: 0.6;
+    margin-top: 0.4rem;
+    display: block;
+  }
+
+  input[type="file"] { display: none; }
+
+  /* ── Center layout for Chapter 1 & 2 (same as mangni) ── */
+  .chapter-row--center {
+    display: block;
+    position: relative;
+    padding-left: 0;
+    text-align: center;
+  }
+
+  .chapter-row--center .col-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .center-content {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .center-photo-big {
+    width: 100%;
+    max-width: 580px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .center-photo-big::after {
+    content: '';
+    position: absolute;
+    top: 10px; left: 10px;
+    right: -10px; bottom: -10px;
+    border: 1px solid var(--blush);
+    border-radius: 8px;
+    z-index: -1;
+  }
+
+  .center-photo-big .photo-inner {
+    width: 100%;
+    aspect-ratio: 4/3;
+    border-radius: 8px;
+    background: var(--mist);
+    border: 1px solid #e8dde0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Mangni special full-width layout */
+  .chapter-row--mangni {
+    display: block;
+    position: relative;
+    padding-left: 0;
+  }
+
+  .chapter-row--mangni .col-node {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0;
+  }
+
+  .mangni-content {
+    padding-top: 4.5rem;
+  }
+
+  .mangni-big {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto 1.2rem;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .mangni-big::after {
+    content: '';
+    position: absolute;
+    top: 10px; left: 10px;
+    right: -10px; bottom: -10px;
+    border: 1px solid var(--blush);
+    border-radius: 8px;
+    z-index: -1;
+  }
+
+  .mangni-big .photo-inner {
+    width: 100%;
+    aspect-ratio: 16/9;
+    border-radius: 8px;
+    background: var(--mist);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid #e8dde0;
+    overflow: hidden;
+    position: relative;
+    transition: box-shadow 0.3s;
+  }
+
+  .mangni-big:hover .photo-inner { box-shadow: 0 16px 50px rgba(27,58,107,0.15); }
+
+  .mangni-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .mangni-grid .photo-box { max-width: 100%; float: none; }
+  .mangni-grid .photo-box::after { display: none; }
+  .mangni-grid .photo-inner { aspect-ratio: 4/3; }
+  .love-note {
+    margin-top: 1.5rem;
+    padding: 1.2rem 1.4rem;
+    background: linear-gradient(135deg, #eef3fc, #f0f4fb);
+    border-left: 3px solid var(--rose);
+    border-radius: 0 8px 8px 0;
+    max-width: 340px;
+  }
+  .love-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: var(--wine);
+    margin-bottom: 0.6rem;
+  }
+  .love-sign {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+
+  /* Text box */
+  .text-box {
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  /* Chapter 1: text is in col-right */
+  #cr1 .col-right { display: flex; justify-content: center; }
+  /* Chapter 2: text is in col-left */
+  #cr2 .col-left  { display: flex; justify-content: center; }
+
+  .text-date {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .text-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--deep);
+    margin-bottom: 1rem;
+  }
+
+  .text-title em { font-style: italic; color: var(--rose); }
+
+  .text-body {
+    font-size: 0.92rem;
+    font-weight: 300;
+    color: var(--soft);
+    line-height: 1.85;
+  }
+
+  .text-tag {
+    display: inline-block;
+    margin-top: 1.2rem;
+    padding: 0.3rem 0.9rem;
+    background: var(--blush);
+    color: var(--wine);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    border-radius: 50px;
+  }
+
+  /* ══════════════════════════════
+     COUNTDOWN SECTION
+  ══════════════════════════════ */
+  .countdown-section {
+    background: linear-gradient(135deg, var(--deep) 0%, #0d2044 50%, var(--wine) 100%);
+    padding: 6rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .countdown-section::before {
+    content: '💍';
+    position: absolute;
+    font-size: 18rem;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.03;
+    pointer-events: none;
+  }
+
+  /* Stars */
+  .stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .star {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0;
+    animation: twinkle ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 0.6; }
+  }
+
+  .cd-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .cd-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 400;
+    color: #FDF8F2;
+    margin-bottom: 0.5rem;
+    position: relative;
+  }
+
+  .cd-title em { font-style: italic; color: var(--blush); }
+
+  .cd-subtitle {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: rgba(253,248,242,0.55);
+    margin-bottom: 3.5rem;
+    position: relative;
+  }
+
+  .countdown-grid {
+    display: flex;
+    justify-content: center;
+    gap: clamp(0.8rem, 3vw, 2.5rem);
+    flex-wrap: wrap;
+    position: relative;
+    margin-bottom: 2.5rem;
+  }
+
+  .cd-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .cd-box {
+    width: clamp(72px, 16vw, 110px);
+    height: clamp(72px, 16vw, 110px);
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(212,168,90,0.25);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    backdrop-filter: blur(4px);
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .cd-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 50%;
+    background: rgba(255,255,255,0.03);
+    border-radius: 10px 10px 0 0;
+  }
+
+  .cd-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 500;
+    color: #FDF8F2;
+    line-height: 1;
+    transition: transform 0.3s, opacity 0.3s;
+    position: relative;
+  }
+
+  .cd-num.flip {
+    animation: flipNum 0.35s ease;
+  }
+
+  @keyframes flipNum {
+    0%   { transform: translateY(-12px); opacity: 0; }
+    100% { transform: translateY(0);     opacity: 1; }
+  }
+
+  .cd-label-bottom {
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(212,168,90,0.75);
+  }
+
+  .cd-colon {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: rgba(212,168,90,0.4);
+    align-self: flex-start;
+    padding-top: clamp(1rem, 3vw, 1.8rem);
+  }
+
+  .cd-message {
+    font-size: 0.9rem;
+    color: rgba(253,248,242,0.5);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    position: relative;
+  }
+
+  /* ══════════════════════════════
+     CLOSING
+  ══════════════════════════════ */
+  .closing {
+    padding: 6rem 1.5rem;
+    text-align: center;
+    background: var(--cream);
+    position: relative;
+    z-index: 1;
+  }
+
+  .closing-ornament {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .closing h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 400;
+    color: var(--deep);
+    margin-bottom: 1rem;
+  }
+
+  .closing h2 em { font-style: italic; color: var(--rose); }
+
+  .closing p {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--soft);
+    max-width: 400px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  .gold-line {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 2rem auto;
+    opacity: 0.5;
+  }
+
+  /* ══════════════════════════════
+     MUSIC ICON
+  ══════════════════════════════ */
+  #musicIcon {
+    color: white;
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 999;
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--wine), var(--rose));
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 4px 20px rgba(27,58,107,0.4);
+    transition: transform 0.2s;
+  }
+  #musicIcon:hover { transform: scale(1.08); }
+  #musicIcon.playing::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--rose);
+    opacity: 0.5;
+    animation: ring 1.5s ease-out infinite;
+  }
+  @keyframes ring {
+    0%   { transform: scale(1); opacity: 0.5; }
+    100% { transform: scale(1.5); opacity: 0; }
+  }
+  ══════════════════════════════ */
+
+  /* ══════════════════════════════
+     MOBILE RESPONSIVE
+  ══════════════════════════════ */
+  @media (max-width: 768px) {
+
+    .hero {
+      padding: 3rem 1.2rem 2.5rem;
+      min-height: 100svh;
+    }
+    .hero h1 { font-size: clamp(2.6rem, 13vw, 4rem); line-height: 1.1; }
+    .hero-tagline { font-size: 0.92rem; max-width: 100%; margin: 0.8rem auto 2rem; }
+    .hero-ornament { font-size: 2.4rem; }
+
+    /* Timeline spine left aligned */
+    .timeline-spine::before { left: 24px; transform: none; }
+
+    /* Chapters vertical stack */
+    .chapters { padding: 3rem 1rem; }
+    .chapters-header { margin-bottom: 3rem; }
+
+    .chapter-row {
+      display: flex !important;
+      flex-direction: column;
+      margin-bottom: 4rem;
+      padding-left: 60px;
+      position: relative;
+      grid-template-columns: unset;
+    }
+
+    .chapter-row .col-node {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 52px;
+    }
+
+    .chapter-row .col-left,
+    .chapter-row .col-right {
+      width: 100%;
+      padding: 0;
+      float: none !important;
+    }
+
+    /* Chapter 1: photo first, then text */
+    #cr1 .col-left  { order: 1; }
+    #cr1 .col-right { order: 2; margin-top: 1.2rem; }
+
+    /* Chapter 2: photo first, then text */
+    #cr2 .col-right { order: 1; }
+    #cr2 .col-left  { order: 2; margin-top: 1.2rem; }
+
+    /* Photos — big and clear */
+    .photo-box {
+      max-width: 100% !important;
+      float: none !important;
+      display: block;
+    }
+    .photo-box::after { display: none; }
+
+    .photo-inner {
+      aspect-ratio: 4/3;
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .text-box { max-width: 100% !important; margin: 0 !important; }
+    .text-title { font-size: clamp(1.5rem, 6vw, 2rem); }
+    .text-body { font-size: 0.9rem; }
+
+    /* Mangni */
+    .chapter-row--mangni { padding-left: 0; }
+    .chapter-row--mangni .col-node {
+      position: relative; left: auto; top: auto;
+      width: auto; margin: 0 auto 1.5rem;
+    }
+    .mangni-content { padding-top: 0; }
+    .mangni-big .photo-inner { aspect-ratio: 4/3; }
+    .mangni-grid { grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; }
+    .love-note { max-width: 100% !important; }
+
+    /* Countdown */
+    .countdown-section { padding: 4rem 1rem; }
+    .cd-box { width: clamp(68px, 20vw, 90px); height: clamp(68px, 20vw, 90px); }
+    .cd-num { font-size: clamp(1.6rem, 7vw, 2.4rem); }
+    .countdown-grid { gap: 0.5rem; }
+    .cd-colon { padding-top: clamp(0.8rem, 2vw, 1.2rem); font-size: clamp(1.4rem, 6vw, 2rem); }
+
+    /* Closing */
+    .closing { padding: 4rem 1.2rem; }
+    .closing h2 { font-size: clamp(1.8rem, 8vw, 3rem); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating petals -->
+<div class="petals-canvas" id="petals"></div>
+
+<!-- ══ MUSIC ICON ══ -->
+<button id="musicIcon" onclick="toggleMusic()" title="Music" style="color: white;">🎵</button>
+<audio id="bgAudio" src="song/love.mp3" loop></audio>
+
+<!-- ══ HERO ══ -->
+<section class="hero section-wrap">
+  <div class="hero-ornament">💍</div>
+  <p class="hero-label">Ek Khaas Kahani</p>
+  <h1>Pehli Mulakat Se<br><span class="italic">Engagement Tak Ka Safar</span></h1>
+  <p class="hero-tagline">Woh teen lamhe jo humesha dil mein zinda rahenge — pehli nazar se le kar mangni tak.</p>
+  <div class="hero-divider"><span>❤</span></div>
+  <a class="scroll-down" href="#chapters">
+    <span class="arrow">↓</span>
+    <span>Scroll Down</span>
+  </a>
+</section>
+
+<!-- ══ CHAPTERS ══ -->
+<section class="chapters section-wrap" id="chapters">
+  <div class="chapters-header">
+    <p class="eyebrow">Teen Khaas Lamhe</p>
+    <h2>Yaadon Mein Hamesha<em>Rehne Wala Waqt</em></h2>
+  </div>
+
+  <div class="timeline-spine">
+
+    <!-- ── Chapter 1 ── -->
+    <div class="chapter-row chapter-row--center" id="cr1">
+      <div class="col-node" style="position:relative;left:auto;top:auto;width:auto;margin:0 auto 1.5rem;">
+        <div class="node-circle">🌸</div>
+        <span class="node-step">01</span>
+      </div>
+      <div class="center-content">
+        <div class="text-box" style="text-align:center;max-width:100%;margin-bottom:1.8rem;">
+          <p class="text-date">Pehli Mulaqaat</p>
+          <h3 class="text-title">jab Pehli baar <em>Aap Se Mulaqat Hui</em></h3>
+          <p class="text-body" style="margin:0 auto;max-width:480px;">
+"Woh din sirf ek mulaqat nahi thi, balki meri zindagi ke sab se khoobsurat safar ka aaghaz tha. Dil mein ghabrahat thi, lekin jab aap ko dekha to har bechaini sukoon mein badal gayi. Ussi lamhe dil ne mehsoos kiya ke yeh rishta kuch khaas hai." ❤️          </p>
+          <span class="text-tag">✨ Pehli jhalak</span>
+        </div>
+        <div class="center-photo-big">
+          <div class="photo-inner loaded">
+            <img id="im1" src="img/phli.jpeg" alt="Pehli mulaqaat">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Chapter 2 ── -->
+    <div class="chapter-row chapter-row--center" id="cr2">
+      <div class="col-node" style="position:relative;left:auto;top:auto;width:auto;margin:0 auto 1.5rem;">
+        <div class="node-circle">🍬</div>
+        <span class="node-step">02</span>
+      </div>
+      <div class="center-content">
+        <div class="text-box" style="text-align:center;max-width:100%;margin-bottom:1.8rem;">
+          <p class="text-date">Doosri Mulaqaat</p>
+          <h3 class="text-title">Ek Aur Kadam — <em>Mangni Ki Taraf</em></h3>
+          <p class="text-body" style="margin:0 auto;max-width:480px;">
+“Woh doosri mulaqat unke nani ke ghar ka ek khoobsurat lamha thi. Choti si mehfil, halka sa muskurahat bhara mahaul, lekin dil ke andar ek nayi warmth aur apnayat mehsoos hui.”          </p>
+          <span class="text-tag">🍬 Muh Meetha</span>
+        </div>
+        <div class="center-photo-big">
+          <div class="photo-inner loaded">
+            <img id="im2" src="img/dosri3.jpeg" alt="Doosri mulaqaat">
+          </div>
+
+        <br/>
+
+          <div class="center-photo-big">
+          <div class="photo-inner loaded">
+            <img id="im2" src="img/dosri4.jpeg" alt="Doosri mulaqaat">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Chapter 3 ── -->
+    <div class="chapter-row chapter-row--mangni" id="cr3">
+      <!-- Node -->
+      <div class="col-node" style="grid-column:2;grid-row:1;">
+        <div class="node-circle">💍</div>
+        <span class="node-step">03</span>
+      </div>
+      <!-- Full mangni content -->
+      <div class="mangni-content">
+        <!-- Text -->
+        <div class="text-box" style="text-align:center;max-width:100%;margin-bottom:2rem;">
+          <p class="text-date">Engagement Day ✨</p>
+          <h3 class="text-title">Finally —<em>Mangni Ka Din 💍</em></h3>
+          <p class="text-body" style="margin:0 auto;max-width:480px;">
+Woh lamha — jab do dil ek naye rishte mein bandhe. Uss pal se zindagi ne ek naya safar shuru kiya, saath chalne ke ek waade ke saath. Aur usi waade ne har aane wale din ko aur bhi khaas bana diya, mohabbat aur qaribi ke rangon se bhara hua. ❤️          </p>
+          <span class="text-tag">💍 Hamesha ke liye</span>
+        </div>
+
+        <!-- Big featured photo on top -->
+        <div class="mangni-big">
+          <div class="photo-inner loaded" id="pi3">
+            <img id="im3" src="img/tesri1.jpg" alt="Mangni Main">
+          </div>
+        </div>
+
+        <!-- 3 smaller photos below -->
+        <div class="mangni-grid">
+          <div class="photo-box">
+            <div class="photo-inner loaded" id="pi3b">
+              <img id="im3b" src="img/tesri2.jpg" alt="Mangni 2">
+            </div>
+          </div>
+
+          <div class="photo-box">
+            <div class="photo-inner loaded" id="pi3c">
+              <img id="im3c" src="img/tesri3.jpg" alt="Mangni 3">
+            </div>
+          </div>
+
+          <div class="photo-box">
+            <div class="photo-inner loaded" id="pi3d">
+              <img id="im3d" src="img/tesr4.jpg" alt="Mangni 4">
+            </div>
+          </div>
+        </div>
+
+        <!-- Mohabbat wali baat -->
+        <div class="love-note" style="max-width:560px;margin:1.5rem auto 0;">
+          <p class="love-quote">"Tum mili toh lagaa — shayad isi liye paida hua tha. Teri aankhon mein apni duniya dekhi, teri hansi mein apni khushi paai. Ab tum ho toh sab kuch hai — baaki sab kuch be-maani hai."</p>
+          <span class="love-sign">— Sirf tumhare liye ❤️</span>
+        </div>
+      </div>
+    </div>
+
+    
+
+  </div>
+</section>
+
+<!-- ══ COUNTDOWN ══ -->
+<section class="countdown-section" id="countdown">
+  <div class="stars" id="stars"></div>
+
+  <div style="position:relative;margin-bottom:2.5rem;">
+    <p style="font-size:0.72rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem;">✨ &nbsp; ✨</p>
+    <h2 style="font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(1.6rem,5vw,2.8rem);color:#FDF8F2;line-height:1.3;">Uss Khaas Din Tak <em style="font-style:italic;color:var(--blush);">Intazar</em></h2>
+    <div style="width:50px;height:1px;background:var(--gold);margin:1.2rem auto 0;opacity:0.5;"></div>
+  </div>
+
+  <div class="countdown-grid" id="cdGrid">
+    <div class="cd-unit">
+      <div class="cd-box"><span class="cd-num" id="cd-days">--</span></div>
+      <span class="cd-label-bottom">Din</span>
+    </div>
+    <span class="cd-colon">:</span>
+    <div class="cd-unit">
+      <div class="cd-box"><span class="cd-num" id="cd-hours">--</span></div>
+      <span class="cd-label-bottom">Ghante</span>
+    </div>
+    <span class="cd-colon">:</span>
+    <div class="cd-unit">
+      <div class="cd-box"><span class="cd-num" id="cd-mins">--</span></div>
+      <span class="cd-label-bottom">Minute</span>
+    </div>
+    <span class="cd-colon">:</span>
+    <div class="cd-unit">
+      <div class="cd-box"><span class="cd-num" id="cd-secs">--</span></div>
+      <span class="cd-label-bottom">Second</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CLOSING ══ -->
+<section class="closing section-wrap">
+  <div class="closing-ornament">🌹</div>
+  <h2>Tum ho toh <em>Sab Hai</em></h2>
+  <div class="gold-line"></div>
+  <p>
+    Yeh sirf teen lamhe nahi — yeh woh bunyaad hai jis par hamari poori zindagi banegi.<br>
+    Har din tum se pyaar aur badh jaata hai.
+  </p>
+  <div class="gold-line"></div>
+  <div style="font-size:1.5rem;margin-top:1.5rem;">❤️</div>
+
+  <p>Tum meri zindagi ka woh khubsurat hissa ho jahan se har din ki khushi shuru hoti hai. Tumhari muskurahat meri duniya ko roshan kar deti hai, aur tumhara saath mere har lamhe ko khaas bana deta hai. Main har guzarte din ke saath tum se aur zyada mohabbat karta ja raha hoon, aur dua hai ke hum hamesha isi tarah saath rahen, har khushi aur har mod par.
+
+— <b>Muhammad Bilal</b> ❤️
+</p>
+</section>
+
+<script>
+  // ── Floating Petals ──
+  const emojis = ['🌸','🌹','✨','💕','🌺'];
+  const canvas = document.getElementById('petals');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.fontSize = (0.7 + Math.random() * 0.9) + 'rem';
+    p.style.animationDuration = (8 + Math.random() * 12) + 's';
+    p.style.animationDelay = (Math.random() * 12) + 's';
+    canvas.appendChild(p);
+  }
+
+  // ── Stars ──
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top  = Math.random() * 100 + '%';
+    s.style.animationDuration = (2 + Math.random() * 4) + 's';
+    s.style.animationDelay    = (Math.random() * 5) + 's';
+    starsEl.appendChild(s);
+  }
+
+  // ── Photo upload ──
+  function setPhoto(imgId, piId, input) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      document.getElementById(imgId).src = e.target.result;
+      document.getElementById(piId).classList.add('loaded');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // ── Scroll reveal ──
+  const rows = document.querySelectorAll('.chapter-row');
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.transitionDelay = '0s';
+        e.target.classList.add('revealed');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  rows.forEach(r => revealObs.observe(r));
+
+  // ── Countdown — Aaj se 2 saal baad: June 11, 2028 ──
+  const weddingDate = new Date('2028-06-11T00:00:00');
+  const prevCD = {};
+
+  function updateNum(id, val) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (prevCD[id] !== val) {
+      el.classList.remove('flip');
+      void el.offsetWidth;
+      el.classList.add('flip');
+      el.textContent = val;
+      prevCD[id] = val;
+    }
+  }
+
+  function tick() {
+    const diff = weddingDate - new Date();
+    if (diff <= 0) {
+      updateNum('cd-days',  '00');
+      updateNum('cd-hours', '00');
+      updateNum('cd-mins',  '00');
+      updateNum('cd-secs',  '00');
+      return;
+    }
+    updateNum('cd-days',  String(Math.floor(diff / 86400000)).padStart(2,'0'));
+    updateNum('cd-hours', String(Math.floor((diff % 86400000) / 3600000)).padStart(2,'0'));
+    updateNum('cd-mins',  String(Math.floor((diff % 3600000)  / 60000)).padStart(2,'0'));
+    updateNum('cd-secs',  String(Math.floor((diff % 60000)    / 1000)).padStart(2,'0'));
+  }
+
+  tick();
+  setInterval(tick, 1000);
+
+  // ── Music Autoplay + Icon ──
+  const audio = document.getElementById('bgAudio');
+  const icon  = document.getElementById('musicIcon');
+
+  function tryAutoplay() {
+    audio.play().then(() => {
+      icon.textContent = '⏸';
+      icon.classList.add('playing');
+      document.removeEventListener('click', tryAutoplay);
+      document.removeEventListener('touchstart', tryAutoplay);
+    }).catch(() => {});
+  }
+
+  // Try immediately
+  audio.play().then(() => {
+    icon.textContent = '⏸';
+    icon.classList.add('playing');
+  }).catch(() => {
+    // Mobile needs user interaction first
+    document.addEventListener('click', tryAutoplay);
+    document.addEventListener('touchstart', tryAutoplay, {passive: true});
+  });
+
+  function toggleMusic() {
+    if (audio.paused) {
+      audio.play();
+      icon.textContent = '⏸';
+      icon.classList.add('playing');
+    } else {
+      audio.pause();
+      icon.textContent = '🎵';
+      icon.classList.remove('playing');
+    }
+  }
+
+</script>
+</body>
+</html>
